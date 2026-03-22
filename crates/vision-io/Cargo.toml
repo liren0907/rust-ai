@@ -1,0 +1,10 @@
+[package]
+name = "vision-io"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "OpenCV-based video I/O and drawing utilities"
+
+[dependencies]
+anyhow = "1.0.82"
+opencv = "0.97.2"

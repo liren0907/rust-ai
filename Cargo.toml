@@ -1,0 +1,39 @@
+[workspace]
+members = [
+    "crates/candle-yolo",
+    "crates/safetensors-converter",
+    "crates/ultralytics-rs",
+    "crates/vision-io",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["liren0907"]
+
+[package]
+name = "rust-ai"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "Model inference - candle framework"
+
+[dependencies]
+anyhow = "1.0.82"
+candle = { package = "candle-core", version = "0.9.1" }
+candle-nn = { version = "0.9.1" }
+candle-transformers = { version = "0.9.1" }
+candle-yolo = { path = "crates/candle-yolo" }
+clap = { version = "4.5.4", features = ["derive"] }
+image = { version = "0.25.1", default-features = false, features = ["jpeg", "png"] }
+tracing = "0.1.40"
+tracing-chrome = "0.7.2"
+tracing-subscriber = "0.3.18"
+vision-io = { path = "crates/vision-io" }
+libc = "0.2"
+accelerate-src = { version = "0.3.2", optional = true }
+
+[features]
+default = []
+accelerate = ["candle/accelerate", "dep:accelerate-src"]

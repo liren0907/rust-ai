@@ -1,0 +1,38 @@
+# Build
+/target/
+**/target/
+
+# Cargo.lock for workspace/library crates (remove this line if shipping a binary)
+Cargo.lock
+
+# Model weights & outputs
+model_weight/
+model_outputs/
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# Data & media
+data/
+assets/
+
+# Deprecated / backup code
+deprecated/
+
+# API keys & secrets
+*.env
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.claude/
+
+# References (non-source material)
+references/
+
+# Dev
+docs/dev
+crates/ultralytics-rs

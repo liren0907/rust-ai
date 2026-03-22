@@ -1,0 +1,26 @@
+[package]
+name = "candle-yolo"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "YOLOv8 object detection and pose estimation tutorial with Candle"
+
+[dependencies]
+anyhow = "1.0.82"
+clap = { version = "4.5.4", features = ["derive"] }
+hf-hub = "0.4.3"
+image = { version = "0.25.1", default-features = false, features = ["jpeg", "png"] }
+imageproc = { version = "0.25.0", default-features = false }
+rusttype = "0.9.3"
+tokenizers = "0.21.0"
+tracing = "0.1.40"
+tracing-chrome = "0.7.2"
+tracing-subscriber = "0.3.18"
+ab_glyph = "0.2.25"
+serde_plain = "1.0.2"
+serde_json = "1.0.99"
+
+safetensors = "0.6.2"
+candle-core = "0.9.1"
+candle-nn = "0.9.1"
+candle-transformers = "0.9.1"

@@ -1,0 +1,17 @@
+[package]
+name = "safetensors-converter"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "Model conversion utilities for Candle - ONNX to safetensors"
+
+[[bin]]
+name = "safetensors-converter"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.82"
+clap = { version = "4.5.4", features = ["derive"] }
+safetensors = "0.6.2"
+tract-onnx = "0.22.0"
+tract-core = "0.22.0"

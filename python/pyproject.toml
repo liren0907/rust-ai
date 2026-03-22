@@ -1,0 +1,11 @@
+[project]
+name = "python"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "safetensors>=0.7.0",
+    "torch>=2.10.0",
+    "ultralytics>=8.4.24",
+]
