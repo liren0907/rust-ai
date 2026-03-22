@@ -2,7 +2,7 @@ use candle_core::{Device, IndexOp, Result, Tensor};
 use candle_transformers::object_detection::{non_maximum_suppression, Bbox, KeyPoint};
 use image::DynamicImage;
 
-use crate::coco_classes;
+use crate::common::coco_classes;
 
 /// Print detection results to console
 pub fn print_detection_results(
@@ -333,7 +333,7 @@ pub fn report_detect(
     print_detection_results(&bboxes, image_name, 1.0, 1.0);
 
     let mut img = img.to_rgb8();
-    let font = Vec::from(include_bytes!("roboto-mono-stripped.ttf") as &[u8]);
+    let font = Vec::from(include_bytes!("../../fonts/roboto-mono-stripped.ttf") as &[u8]);
     let font = ab_glyph::FontRef::try_from_slice(&font).map_err(candle_core::Error::wrap)?;
     for (class_index, bboxes_for_class) in bboxes.iter().enumerate() {
         for b in bboxes_for_class.iter() {
@@ -424,7 +424,7 @@ pub fn report_pose(
     let mut bboxes = vec![bboxes];
     non_maximum_suppression(&mut bboxes, nms_threshold);
     let bboxes = &bboxes[0];
-    let font = Vec::from(include_bytes!("roboto-mono-stripped.ttf") as &[u8]);
+    let font = Vec::from(include_bytes!("../../fonts/roboto-mono-stripped.ttf") as &[u8]);
     let font: ab_glyph::FontRef =
         ab_glyph::FontRef::try_from_slice(&font).map_err(candle_core::Error::wrap)?;
 

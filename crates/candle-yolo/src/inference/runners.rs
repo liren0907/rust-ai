@@ -4,7 +4,7 @@ use candle_nn::VarBuilder;
 use crate::cli::{Args, NamingConvention, Which, YoloTask, YoloVersion};
 use crate::config::{ModelFamily, ModelSize, Task};
 use crate::factory::ModelFactory;
-use crate::task_runners::{DetectTask, PoseTask, TaskRunner};
+use crate::inference::task_runners::{DetectTask, PoseTask, TaskRunner};
 
 pub fn run_legacy(args: Args) -> anyhow::Result<()> {
     let device = crate::device(args.cpu)?;

@@ -1,7 +1,7 @@
 use candle_core::{Result, Tensor};
 use image::DynamicImage;
 
-use crate::reporting;
+use super::reporting;
 
 /// Unified task interface using the factory pattern
 pub trait TaskRunner {
