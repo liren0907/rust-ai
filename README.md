@@ -4,11 +4,42 @@ An effort to build AI/ML workflows entirely within the Rust ecosystem.
 
 This repository explores what's possible when replacing Python-based AI tooling with native Rust — from model inference to data processing. The [candle](https://github.com/huggingface/candle) framework is the current foundation, providing GPU-accelerated (CUDA & Metal) tensor operations and neural network primitives without a Python dependency.
 
-## Current Focus
+## Features
 
-- **YOLOv8** — Object detection and pose estimation, ported from [Ultralytics](https://github.com/ultralytics/ultralytics)
-- **Model conversion** — ONNX to safetensors tooling
+- **YOLOv8 / YOLOv11** object detection, pose estimation, and segmentation
+- **Multiple backends** — CPU, CUDA (NVIDIA GPU), and Metal (Apple Silicon)
 - **Real-time inference** — Live camera and video processing via OpenCV
+- **Object tracking** — BotSORT and ByteTrack implementations
+- **Model weights** — Safetensors format with automatic download from Hugging Face Hub
+- **Validation & metrics** — mAP, confusion matrix, per-class AP evaluation
+- **Data augmentation** — Letterbox, HSV, flip, mosaic transforms
+
+## Workspace Structure
+
+| Crate | Description |
+|-------|-------------|
+| **`rust-ai`** (root) | Main YOLOv8 demo with CLI, inference pipeline, and model definition |
+| **`crates/candle-yolo/`** | Modular YOLOv8/v11 implementation with API mode and legacy mode runners |
+| **`crates/ultralytics-rs/`** | Full-featured YOLO implementation with object tracking (BotSORT), metrics, validation, and data augmentation |
+| **`crates/vision-io/`** | Pure OpenCV wrapper library (capture, convert, draw, display) |
+| **`crates/safetensors-converter/`** | Model format inspection and ONNX conversion guidance |
+
+## Supported Models
+
+| Model | Tasks | Sizes |
+|-------|-------|-------|
+| YOLOv8 | Detect, Pose, Segment | n, s, m, l, x |
+| YOLOv11 | Detect, Pose, Segment | n, s, m, l, x |
+
+## Technical Details
+
+- **ML framework:** [candle](https://github.com/huggingface/candle) 0.9.1 (`candle-core`, `candle-nn`, `candle-transformers`)
+- **Input size:** 640x640 with aspect-ratio-preserving resize (32-pixel aligned)
+- **Detection output:** `[x, y, w, h, class_confidence x 80]` with DFL regression
+- **Pose output:** 17 keypoints x 3 (x, y, confidence)
+- **Default thresholds:** confidence 0.25, NMS 0.45
+- **Model weights:** safetensors format in `model_weight/`; auto-downloads from [`lmz/candle-yolo-v8`](https://huggingface.co/lmz/candle-yolo-v8) on HF Hub
+- **OpenCV:** required for `--live` and `--video` modes, accessed exclusively through the `vision-io` crate
 
 ## Why Rust?
 
